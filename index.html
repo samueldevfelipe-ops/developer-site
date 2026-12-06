@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SamApps Solutions — Desenvolvimento Android & Smart TV</title>
+  <style>
+    :root {
+      --bg: #060a12;
+      --surface: #0e1525;
+      --card: #131c31;
+      --cyan: #00e5ff;
+      --indigo: #4f46e5;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(79,70,229,0.18), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.3px;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--cyan); }
+    main { max-width: 1100px; margin: 0 auto; padding: 48px 20px; }
+    .hero {
+      text-align: center;
+      padding: 40px 0 64px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), #00b8d4);
+      color: #001f26;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    section { margin-top: 56px; }
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 {
+      color: var(--cyan);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .policy {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .policy p + p { margin-top: 12px; }
+    footer {
+      max-width: 1100px;
+      margin: 64px auto 0;
+      padding: 28px 20px 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="assets/samapps-logo.png" alt="SamApps Solutions Logo" />
+      <span>SamApps Solutions</span>
+    </div>
+    <nav>
+      <a href="#apps">Aplicativos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="badge">Android &amp; Smart TV Studio</span>
+      <h1>Experiências digitais rápidas, modernas e conectadas à sua TV.</h1>
+      <p>
+        A <strong>SamApps Solutions</strong>, fundada por <strong>Claudinei</strong> e
+        <strong>Samuel Felipe</strong>, desenvolve aplicativos Android nativos com foco em
+        desempenho, transmissão multi-dispositivo e design Material Expressive.
+      </p>
+      <a class="btn" href="#apps">Conhecer o Sua TV</a>
+    </div>
+
+    <section id="apps">
+      <h2>Aplicativo em Destaque: Sua TV</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Canais, Filmes &amp; Séries</h3>
+          <p>Reprodução nativa com Media3/ExoPlayer, listas por qualidade (SD, HD, Full HD) e modo Picture-in-Picture.</p>
+        </div>
+        <div class="card">
+          <h3>Transmissão para Smart TVs</h3>
+          <p>Suporte nativo para Chromecast, Google TV, Samsung, LG e Roku com controle remoto pelo celular.</p>
+        </div>
+        <div class="card">
+          <h3>Guia de Programação</h3>
+          <p>Grade de hoje e amanhã com agendamento de lembretes locais mesmo com o aplicativo fechado.</p>
+        </div>
+        <div class="card">
+          <h3>DNS Configurável</h3>
+          <p>Suporte integrado a DNS-over-HTTPS (Google e Cloudflare) para conexões mais estáveis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre a SamApps Solutions</h2>
+      <div class="card">
+        <p>
+          Liderada por <strong>Claudinei</strong> e <strong>Samuel Felipe</strong>, a SamApps Solutions
+          atua no desenvolvimento de soluções móveis para entretenimento digital, conectividade
+          local (DLNA/UPnP/Cast) e interfaces modernas em Jetpack Compose.
+        </p>
+      </div>
+    </section>
+
+    <section id="privacidade">
+      <h2>Política de Privacidade &amp; Termos</h2>
+      <div class="policy">
+        <p>
+          <strong>Armazenamento de Conteúdo:</strong> O aplicativo <strong>Sua TV</strong> não armazena,
+          hospeda nem transmite conteúdo próprio. O app atua exclusivamente como reprodutor de listas e fluxos.
+        </p>
+        <p>
+          <strong>Dados e Anúncios:</strong> Preferências locais (favoritos, qualidade de lista e DNS) são
+          armazenadas apenas no dispositivo do usuário. O aplicativo utiliza Google AdMob para exibição de anúncios.
+        </p>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <div class="card">
+        <p>
+          Responsáveis: <strong>Claudinei &amp; Samuel Felipe</strong><br />
+          Empresa: <strong>SamApps Solutions</strong><br />
+          E-mail: <strong>contato@samappssolutions.com</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 SamApps Solutions — Claudinei &amp; Samuel Felipe</span>
+    <span>Sua TV • Android App</span>
+  </footer>
+</body>
+</html>
