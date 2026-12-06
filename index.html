@@ -3,215 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SamApps Solutions — Desenvolvimento Android & Smart TV</title>
+  <title>SamApps Solutions — Claudinei &amp; Samuel Felipe | Android &amp; Smart TV</title>
   <style>
     :root {
-      --bg: #060a12;
-      --surface: #0e1525;
-      --card: #131c31;
+      --bg: #050811;
+      --surface: #0b1120;
+      --card: rgba(17, 25, 45, 0.78);
       --cyan: #00e5ff;
-      --indigo: #4f46e5;
-      --text: #f1f5f9;
+      --indigo: #6366f1;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, rgba(79,70,229,0.18), transparent 45%), var(--bg);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.18), transparent 42%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
     header {
-      max-width: 1100px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 8, 17, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       letter-spacing: -0.3px;
+      text-decoration: none;
+      color: var(--text);
     }
     .brand img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.2);
+      transition: transform 0.3s ease;
     }
+    .brand:hover img { transform: rotate(-6deg) scale(1.06); }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
-      transition: color .2s;
+      margin-left: 22px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
     }
     nav a:hover { color: var(--cyan); }
-    main { max-width: 1100px; margin: 0 auto; padding: 48px 20px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+
     .hero {
       text-align: center;
-      padding: 40px 0 64px;
+      padding: 56px 0 64px;
+    }
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 16px 45px rgba(0, 229, 255, 0.22);
+      margin-bottom: 22px;
+      animation: floatLogo 4.5s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
     }
     .badge {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.28);
       color: var(--cyan);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.3rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ffffff 30%, #00e5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hero p {
       color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 28px;
+      max-width: 650px;
+      margin: 0 auto 30px;
       font-size: 1.08rem;
     }
     .btn {
       display: inline-block;
-      padding: 13px 26px;
-      border-radius: 12px;
+      padding: 14px 28px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--cyan), #00b8d4);
       color: #001f26;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    section { margin-top: 56px; }
-    h2 {
-      font-size: 1.6rem;
-      margin-bottom: 20px;
-      color: var(--text);
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(0, 229, 255, 0.42);
+    }
+
+    section { margin-top: 68px; }
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 18px;
     }
     .card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
     }
     .card h3 {
       color: var(--cyan);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       margin-bottom: 8px;
     }
     .card p { color: var(--muted); font-size: 0.94rem; }
+
     .policy {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 28px;
       color: var(--muted);
       font-size: 0.95rem;
     }
     .policy p + p { margin-top: 12px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     footer {
-      max-width: 1100px;
-      margin: 64px auto 0;
-      padding: 28px 20px 40px;
+      max-width: 1120px;
+      margin: 40px auto 0;
+      padding: 28px 20px 42px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.9rem;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .hero { padding: 36px 0 42px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <img src="assets/samapps-logo.png" alt="SamApps Solutions Logo" />
-      <span>SamApps Solutions</span>
+    <div class="nav-wrap">
+      <a class="brand" href="#">
+        <img src="assets/samapps-logo.png" alt="SamApps Solutions" />
+        <span>SamApps Solutions</span>
+      </a>
+      <nav>
+        <a href="#apps">Sua TV</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#privacidade">Privacidade</a>
+        <a href="#contato">Contato</a>
+      </nav>
     </div>
-    <nav>
-      <a href="#apps">Aplicativos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#privacidade">Privacidade</a>
-      <a href="#contato">Contato</a>
-    </nav>
   </header>
 
   <main>
-    <div class="hero">
-      <span class="badge">Android &amp; Smart TV Studio</span>
-      <h1>Experiências digitais rápidas, modernas e conectadas à sua TV.</h1>
+    <div class="hero reveal">
+      <img class="hero-logo" src="assets/samapps-logo.png" alt="Logo SamApps Solutions" />
+      <div><span class="badge">Android &amp; Smart TV Studio</span></div>
+      <h1>Tecnologia e entretenimento em cada tela.</h1>
       <p>
-        A <strong>SamApps Solutions</strong>, fundada por <strong>Claudinei</strong> e
-        <strong>Samuel Felipe</strong>, desenvolve aplicativos Android nativos com foco em
-        desempenho, transmissão multi-dispositivo e design Material Expressive.
+        A <strong>SamApps Solutions</strong>, liderada por <strong>Claudinei</strong> e
+        <strong>Samuel Felipe</strong>, cria aplicativos Android nativos com foco em fluidez,
+        transmissão para Smart TVs e design Material Expressive.
       </p>
       <a class="btn" href="#apps">Conhecer o Sua TV</a>
     </div>
 
-    <section id="apps">
-      <h2>Aplicativo em Destaque: Sua TV</h2>
+    <section id="apps" class="reveal">
+      <h2 class="section-title">Aplicativo em Destaque: Sua TV</h2>
+      <p class="section-sub">Player nativo completo para celular e Smart TVs.</p>
       <div class="grid">
         <div class="card">
           <h3>Canais, Filmes &amp; Séries</h3>
-          <p>Reprodução nativa com Media3/ExoPlayer, listas por qualidade (SD, HD, Full HD) e modo Picture-in-Picture.</p>
+          <p>Reprodução com Media3/ExoPlayer, listas por qualidade (SD, HD, Full HD) e modo Picture-in-Picture.</p>
         </div>
         <div class="card">
-          <h3>Transmissão para Smart TVs</h3>
+          <h3>Transmissão para TVs</h3>
           <p>Suporte nativo para Chromecast, Google TV, Samsung, LG e Roku com controle remoto pelo celular.</p>
         </div>
         <div class="card">
-          <h3>Guia de Programação</h3>
-          <p>Grade de hoje e amanhã com agendamento de lembretes locais mesmo com o aplicativo fechado.</p>
+          <h3>Guia &amp; Lembretes</h3>
+          <p>Programação de hoje e amanhã com notificações locais mesmo com o aplicativo fechado.</p>
         </div>
         <div class="card">
           <h3>DNS Configurável</h3>
-          <p>Suporte integrado a DNS-over-HTTPS (Google e Cloudflare) para conexões mais estáveis.</p>
+          <p>Integração com DNS-over-HTTPS (Google e Cloudflare) para maior estabilidade na reprodução.</p>
         </div>
       </div>
     </section>
 
-    <section id="sobre">
-      <h2>Sobre a SamApps Solutions</h2>
+    <section id="sobre" class="reveal">
+      <h2 class="section-title">Sobre a SamApps Solutions</h2>
       <div class="card">
         <p>
-          Liderada por <strong>Claudinei</strong> e <strong>Samuel Felipe</strong>, a SamApps Solutions
-          atua no desenvolvimento de soluções móveis para entretenimento digital, conectividade
-          local (DLNA/UPnP/Cast) e interfaces modernas em Jetpack Compose.
+          Fundada por <strong>Claudinei</strong> e <strong>Samuel Felipe</strong>, a
+          <strong>SamApps Solutions</strong> desenvolve aplicativos Android em Kotlin e Jetpack Compose,
+          unindo performance, conectividade local (DLNA/UPnP/Cast) e experiência moderna.
         </p>
       </div>
     </section>
 
-    <section id="privacidade">
-      <h2>Política de Privacidade &amp; Termos</h2>
+    <section id="privacidade" class="reveal">
+      <h2 class="section-title">Política de Privacidade &amp; Termos</h2>
       <div class="policy">
         <p>
           <strong>Armazenamento de Conteúdo:</strong> O aplicativo <strong>Sua TV</strong> não armazena,
-          hospeda nem transmite conteúdo próprio. O app atua exclusivamente como reprodutor de listas e fluxos.
+          hospeda nem transmite conteúdo próprio, atuando exclusivamente como reprodutor de listas e fluxos.
         </p>
         <p>
-          <strong>Dados e Anúncios:</strong> Preferências locais (favoritos, qualidade de lista e DNS) são
-          armazenadas apenas no dispositivo do usuário. O aplicativo utiliza Google AdMob para exibição de anúncios.
+          <strong>Dados e Anúncios:</strong> Preferências locais (favoritos, lista de qualidade e DNS) são
+          salvas apenas no dispositivo do usuário. O aplicativo utiliza Google AdMob para exibição de anúncios.
         </p>
       </div>
     </section>
 
-    <section id="contato">
-      <h2>Contato</h2>
+    <section id="contato" class="reveal">
+      <h2 class="section-title">Contato</h2>
       <div class="card">
         <p>
           Responsáveis: <strong>Claudinei &amp; Samuel Felipe</strong><br />
@@ -223,8 +307,23 @@
   </main>
 
   <footer>
-    <span>© 2026 SamApps Solutions — Claudinei &amp; Samuel Felipe</span>
+    <div class="footer-brand">
+      <img src="assets/samapps-logo.png" alt="SamApps Solutions" />
+      <span>© 2026 SamApps Solutions — Claudinei &amp; Samuel Felipe</span>
+    </div>
     <span>Sua TV • Android App</span>
   </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
